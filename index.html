@@ -1,206 +1,2589 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Birthday Page Generator</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1b5ff9, #fc2dfd);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            color: #333;
-        }
-        .container {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            width: 100%;
-            max-width: 500px;
-        }
-        h1 {
-            text-align: center;
-            color: #d413c7;
-            margin-bottom: 1.5rem;
-        }
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-        input[type="text"],
-        input[type="date"],
-        input[type="file"] {
-            width: 100%;
-            padding: 0.8rem;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-        input:focus {
-            border-color: #fc2dfd;
-            outline: none;
-        }
-        .btn {
-            background: linear-gradient(-30deg, #ff217d, #2b0808); /* Matched to site style */
-            color: white;
-            padding: 1rem;
-            border: none;
-            border-radius: 8px;
-            width: 100%;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: transform 0.2s;
-            font-weight: bold;
-        }
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-        #result {
-            margin-top: 1.5rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid #eee;
-            display: none;
-        }
-        .link-box {
-            background: #f8f9fa;
-            padding: 1rem;
-            border-radius: 6px;
-            word-break: break-all;
-            margin-bottom: 1rem;
-            font-family: monospace;
-            border: 1px solid #ddd;
-        }
-        .preview-img {
-            max-width: 100%;
-            height: auto;
-            margin-top: 10px;
-            border-radius: 8px;
-            display: none;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Dancing+Script&family=Great+Vibes&family=Pacifico&family=Satisfy&family=Shippori+Antique:wght@400;700&display=swap" rel="stylesheet" />
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.all.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/typeit@8.7.0/dist/index.umd.js"></script>
+
+
+   <link rel="stylesheet" href="fullscreen.css">
+  <link rel="stylesheet" href="style1.css">
+  <link rel="stylesheet" href="ab.css">
+  <link rel="stylesheet" href="age.css">
+  <link rel="stylesheet" href="first.css">
+  <link rel="stylesheet" href="type.css">  
+  <link rel="stylesheet" href="game.css"> 
+  <link rel="stylesheet" href="heart.css">   
+  <link rel="stylesheet" href="ii.css">  
+  <link rel="stylesheet" href="sath.css">  
+ <link rel="stylesheet" href="night.css">  
+ <link rel="stylesheet" href="jaswant.css"> 
+  <link rel="stylesheet" href="shayari.css"> 
+ 
+  <title>Beastie!</title>
+  <style>
+
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+   }
+   
+
+      body{
+	  
+	   text-align:center;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+	  }
+/* Full-screen overlay: now black background */
+#page-loader {
+  position: fixed;
+  inset: 0;
+  background: #000;           /* Black background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Dot-bounce loader: size adjustable via --loader-size */
+:root {
+  --loader-size: 40px;        /* Change this for bigger/smaller */
+}
+
+.loader {
+  display: inline-flex;
+  gap: calc(var(--loader-size) * 0.25);
+}
+.loader:before,
+.loader:after {
+  content: "";
+  height: var(--loader-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    linear-gradient(#222 0 0) top/100% 40% no-repeat,
+    radial-gradient(farthest-side,#000 95%,#0000) 50%/10% 10% no-repeat #fff;
+  animation: l7 1.5s infinite alternate ease-in;
+}
+@keyframes l7 {
+  0%, 70%   { background-size:100% 40%,10% 10% }
+  85%       { background-size:100% 120%,10% 10% }
+  100%      { background-size:100% 40%,10% 10% }
+}
+ 
+	.z, .a, .b, .c, .d, .e, .f, .g, .h, .i, .k, .l, .m {
+      display: none;
+	  
+	  }
+ .active {
+      display: block;
+    }
+   button {
+    
+    
+     
+	
+	gap: 5px;
+    font-size: 1.1rem;
+   
+    cursor: pointer;
+    
+}
+
+ .animated-button {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    background: linear-gradient(-30deg, rgb(255 5 5 / 76%) 50%, #ff217d 50%);
+    margin: 5px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    color: #f7d4d4;
+    font-size: 20px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: -1px 2px 3px 3px rgb(194 247 106);
+    }
+
+    .animated-button::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: #ad8585;
+      opacity: 0;
+      transition: .2s opacity ease-in-out;
+    }
+    .animated-button:hover::before { opacity: 0.2; }
+
+    .animated-button span { position: absolute; }
+
+    /* Top */
+    .animated-button span:nth-child(1) { top:0; left:0; width:100%; height:2px;
+      background: linear-gradient(to left, rgba(43,8,8,0), #00008B);
+      animation: animateTop 2s linear infinite;
+    }
+    @keyframes animateTop {
+      0%   { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Right */
+    .animated-button span:nth-child(2) { top:0; right:0; width:2px; height:100%;
+      background: linear-gradient(to top, rgba(43,8,8,0), #00008B);
+      animation: animateRight 2s linear -1s infinite;
+    }
+    @keyframes animateRight {
+      0%   { transform: translateY(100%); }
+      100% { transform: translateY(-100%); }
+    }
+
+    /* Bottom */
+    .animated-button span:nth-child(3) { bottom:0; left:0; width:100%; height:2px;
+      background: linear-gradient(to right, rgba(43,8,8,0), #00008B);
+      animation: animateBottom 2s linear infinite;
+    }
+    @keyframes animateBottom {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Left */
+    .animated-button span:nth-child(4) { top:0; left:0; width:2px; height:100%;
+      background: linear-gradient(to bottom, rgba(43,8,8,0), #00008B);
+      animation: animateLeft 2s linear -1s infinite;
+    }
+    @keyframes animateLeft {
+      0%   { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+   
+     .no-animate {
+           cursor: pointer;
+	 }
+	  #musicIcon {
+  position: fixed;
+  top: 5px;
+  right: 5px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 9999;
+
+  animation: rotate 4s linear infinite, bgMove 15s ease infinite;
+  animation-play-state: paused, running; /* rotate paused by default, bg runs */
+
+  background: linear-gradient(270deg, #ff3b3f, #0088ff, #00ffb3, #ffbf00);
+  background-size: 800% 800%; /* Yeh line important hai */
+  transition: background 1s ease;
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bgMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+#musicPopup {
+  position: fixed;
+  top: 60px;
+  
+  z-index: 10000;
+  background: linear-gradient(to bottom, #ffe1e1, #b7577fc2, #ffe1e1);
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  display: none;
+  animation: popupFade 0.5s ease;
+}
+
+.popup-box {
+  text-align: center;
+  font-family: cursive;
+  color: #333;
+  
+  
+  height: 90vh;                  /* 60% of screen height */
+  overflow-y: auto;
+
+  scrollbar-width: none;         
+  -ms-overflow-style: none;     
+}
+
+.popup-box::-webkit-scrollbar {
+  display: none;                
+}
+
+.popup-box .arrow {
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid rgba(255,255,255,0.95);
+}
+.popup-box .dd {
+  position: absolute;
+  top: -10px;
+  Left: 20px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid rgba(255,255,255,0.95);
+}
+#musicPopup button {
+  margin-top: 12px;
+  padding: 6px 16px;
+  border: none;
+  margin-bottom: 40px;
+  background-color: #ff3b3f;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+@keyframes popupFade {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.h video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 100vw;
+  max-height: 100vh;
+  object-fit: contain;
+  background: black;
+}
+
+
+.playVideoBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10000;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  background: #fff;
+  border: none;
+  border-radius: 8px;
+  display: none;
+}
+
+  .last-page {
+    text-align: center;
+    padding: 40px 20px;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    background: linear-gradient(135deg, #1b5ff9, #fc2dfd);
+    border-radius: 20px;
+    margin: 40px 20px;
+    box-shadow: 0px 1px 20px 9px rgb(194 0 39);
+    animation: fadeIn 1s ease;
+  }
+
+  .last-page h2 {
+    font-family: 'Parisienne', cursive;
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #fff8f8;
+  }
+
+  .last-page p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .last-page ul {
+    text-align: left;
+    font-size: 17px;
+    max-width: 500px;
+    margin: 0 auto 30px;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .last-page ul li::before {
+    content: "🌟 ";
+  }
+
+ 
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .last-page {
+      padding: 30px 15px;
+    }
+
+    .last-page h2 {
+      font-size: 26px;
+    }
+
+    .last-page p, .last-page ul {
+      font-size: 16px;
+    }
+
+
+    /* GENERATOR CSS */
+    #generator-view {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #1b5ff9, #fc2dfd);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        color: #333;
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100000;
+        overflow-y: auto;
+    }
+    .gen-container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        width: 100%;
+        max-width: 500px;
+    }
+    .gen-container h1 { text-align: center; color: #d413c7; margin-bottom: 1.5rem; }
+    .gen-form-group { margin-bottom: 1.5rem; }
+    .gen-container label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+    .gen-container input[type="text"], .gen-container input[type="date"], .gen-container input[type="file"] {
+        width: 100%; padding: 0.8rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;
+    }
+    .gen-btn {
+        background: linear-gradient(-30deg, #ff217d, #2b0808); color: white; padding: 1rem; border-radius: 8px;
+        width: 100%; font-size: 1.1rem; cursor: pointer; font-weight: bold; margin-bottom: 10px; border:none;
+    }
+    #gen-result { margin-top: 1.5rem; border-top: 1px solid #eee; display: none; }
+    .gen-link-box { background: #f8f9fa; padding: 1rem; border-radius: 6px; word-break: break-all; margin-bottom: 1rem; border: 1px solid #ddd; }
+    .gen-preview-img { max-width: 100%; height: auto; margin-top: 10px; border-radius: 8px; display: none; }
+</style>
+
+<body class="fullscreen-active">
+<!-- GENERATOR VIEW -->
+<div id="generator-view" style="display:none;">
+    <div class="gen-container">
         <h1>Create Birthday Page</h1>
-        
-        <div class="form-group">
-            <label for="name">Birthday Person Name</label>
-            <input type="text" id="name" placeholder="e.g. Dilisha" required>
+        <div class="gen-form-group">
+            <label for="gen-name">Name</label>
+            <input type="text" id="gen-name" placeholder="Name" required>
         </div>
-
-        <div class="form-group">
-            <label for="dob">Date of Birth</label>
-            <input type="date" id="dob" required>
+        <div class="gen-form-group">
+            <label for="gen-dob">Date of Birth</label>
+            <input type="date" id="gen-dob" required>
         </div>
-
-        <div class="form-group">
-            <label for="meetup">Friendship Start / Meetup Date</label>
-            <small style="color: #666; display:block; margin-bottom:5px;">(Used for "days known" counter)</small>
-            <input type="date" id="meetup" required>
+        <div class="gen-form-group">
+            <label for="gen-meetup">Friendship/Meetup Date</label>
+            <input type="date" id="gen-meetup" required>
         </div>
-
-        <div class="form-group">
-            <label for="image">Upload Photo (Max 1)</label>
-            <input type="file" id="image" accept="image/*" required>
-            <img id="preview" class="preview-img">
+        <div class="gen-form-group">
+            <label for="gen-image">Upload Photo</label>
+            <input type="file" id="gen-image" accept="image/*" required>
+            <img id="gen-preview" class="gen-preview-img">
         </div>
-
-        <button class="btn" onclick="generateLink()">Generate Link</button>
-
-        <div id="result">
-            <h3>Your Unique Link:</h3>
-            <div class="link-box" id="generatedLink"></div>
-            <button class="btn" style="background: #28a745; margin-bottom: 10px;" onclick="copyLink()">Copy Link</button>
-            <a id="openLink" href="#" target="_blank" class="btn" style="background: #17a2b8; text-decoration: none; display: block; text-align: center;">Open Page</a>
-            <p style="font-size: 0.8rem; color: #666; margin-top: 10px; text-align: center;">
-                Note: The image data is stored in the link itself. It might look very long!
-            </p>
+        <button class="gen-btn" onclick="generateLink()">Generate Link</button>
+        <div id="gen-result">
+            <h3>Unique Link:</h3>
+            <div class="gen-link-box" id="gen-generatedLink"></div>
+            <button class="gen-btn" style="background: #28a745;" onclick="copyGenLink()">Copy Link</button>
+            <a id="gen-openLink" href="#" target="_blank" class="gen-btn" style="background: #17a2b8; text-decoration: none; display: block; text-align: center;">Open Page</a>
         </div>
     </div>
-
     <script>
-        let base64Image = "";
-
-        document.getElementById('image').addEventListener('change', function(e) {
+        let genBase64Image = "";
+        document.getElementById('gen-image').addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (!file) return;
-
             const reader = new FileReader();
             reader.onload = function(event) {
                 const img = new Image();
                 img.onload = function() {
-                    // Resize logic
                     const canvas = document.createElement('canvas');
                     const MAX_WIDTH = 500;
                     let width = img.width;
                     let height = img.height;
-
-                    if (width > MAX_WIDTH) {
-                        height *= MAX_WIDTH / width;
-                        width = MAX_WIDTH;
-                    }
-
-                    canvas.width = width;
-                    canvas.height = height;
+                    if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
+                    canvas.width = width; canvas.height = height;
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, width, height);
-                    
-                    // Compress to JPEG with 0.7 quality
-                    base64Image = canvas.toDataURL('image/jpeg', 0.7);
-                    
-                    // Show preview
-                    const preview = document.getElementById('preview');
-                    preview.src = base64Image;
-                    preview.style.display = 'block';
+                    genBase64Image = canvas.toDataURL('image/jpeg', 0.7);
+                    const p = document.getElementById('gen-preview');
+                    p.src = genBase64Image; p.style.display = 'block';
                 }
                 img.src = event.target.result;
             }
             reader.readAsDataURL(file);
         });
-
         function generateLink() {
-            const name = document.getElementById('name').value.trim();
-            const dob = document.getElementById('dob').value;
-            const meetup = document.getElementById('meetup').value;
-            
-            if (!name || !dob || !meetup || !base64Image) {
-                alert("Please fill all fields and upload an image.");
-                return;
-            }
-
-            // Encode components
+            const name = document.getElementById('gen-name').value.trim();
+            const dob = document.getElementById('gen-dob').value;
+            const meetup = document.getElementById('gen-meetup').value;
+            if (!name || !dob || !meetup || !genBase64Image) { alert("Please fill all fields."); return; }
             const params = new URLSearchParams();
-            params.set('n', name);
-            params.set('d', dob);
-            params.set('m', meetup); // Meetup/Friend date
-            params.set('i', base64Image); // This will be long
-
-            const baseUrl = window.location.href.replace('index.html', 'main.html');
+            params.set('n', name); params.set('d', dob); params.set('m', meetup); params.set('i', genBase64Image);
+            const baseUrl = window.location.href.split('?')[0];
             const finalUrl = `${baseUrl}?${params.toString()}`;
-
-            document.getElementById('generatedLink').textContent = finalUrl;
-            document.getElementById('openLink').href = finalUrl;
-            document.getElementById('result').style.display = 'block';
+            document.getElementById('gen-generatedLink').textContent = finalUrl;
+            document.getElementById('gen-openLink').href = finalUrl;
+            document.getElementById('gen-result').style.display = 'block';
         }
-
-        function copyLink() {
-            const linkText = document.getElementById('generatedLink').textContent;
-            navigator.clipboard.writeText(linkText).then(() => {
-                alert("Link copied to clipboard!");
-            }).catch(err => {
-                console.error('Failed to copy: ', err);
-            });
+        function copyGenLink() {
+            const linkText = document.getElementById('gen-generatedLink').textContent;
+            navigator.clipboard.writeText(linkText).then(() => alert("Copied!")).catch(err => console.error(err));
         }
     </script>
+</div>
+<!-- APP VIEW -->
+<div id="app-view" style="display:none;">
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll("button").forEach(btn => {
+    // Skip buttons with .no-animate OR data-no-animate
+    if (btn.classList.contains("no-animate")) return;
+    if (btn.hasAttribute('data-no-animate')) return;
+
+    // Otherwise add animation class + spans
+    if (!btn.classList.contains("animated-button")) {
+      btn.classList.add("animated-button");
+      const spans = btn.querySelectorAll("span");
+      if (spans.length < 4) {
+        for (let i = 0; i < 4; i++) {
+          btn.appendChild(document.createElement("span"));
+        }
+      }
+    }
+  });
+});
+</script>
+
+<div id="page-loader">
+    <div class="loader"></div>
+  </div>
+
+  <!-- 2) Fullscreen Overlay -->
+  <div id="overlay">
+    <button id="fullscreenBtn" data-no-animate onclick="enterFullscreen()"  title="Enter Fullscreen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" class="icon">
+        <!-- Expand corners -->
+        <polyline points="4 10 4 4 10 4"></polyline>
+        <polyline points="14 4 20 4 20 10"></polyline>
+        <polyline points="4 14 4 20 10 20"></polyline>
+        <polyline points="14 20 20 20 20 14"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 3) Music Guide Popup -->
+  <div id="musicPopup">
+   
+    <div class="popup-box">
+      <div class="arrow"></div>
+	  <div class="dd"></div>
+	 <h3 style="
+    font-size: 2rem;
+    text-shadow: 4px 4px 4px #d413c7;
+    color: royalblue;
+"> Happy Birthday, <br>You Amazing Soul! </h3>
+  <p>Here’s a little code that’s packed with love ❤️ and happiness 😊, just for you!</p>
+	  <hr><br>
+      <h4>🎵 Music Icon Guide</h4>
+<p>
+  Tap once 👉🏻 Next Song<br>
+  Double Tap 👉🏻 Previous Song<br>
+  Hold 2s 👉🏻 Pause/Resume<br>
+  <strong>Over 30+ tracks –  including your favorite 🎶..</strong><br>
+  If one doesn’t feel right, tap it away ✌️ and let the good vibes roll. With your earphones 🎧, feel the beat and lose yourself in the vibe 🌟!
+</p>
+<hr><br>
+
+<h4>[ ] Square Box Guide</h4>
+<p>
+  Tap once 👉🏻 Full-screen<br>
+  Tap second time 👉🏻 Normal-screen<br>
+ 
+</p>
+<hr><br>
+	  <p>
+This code is lovingly crafted for **Dilisha – the one and only Beastie** 😁💘. Birthday vibes + happiness + thoda sa flirting 😜 = total blast! Yeh code mein hai sweetness 🍬, care 💕, aur full-on lovely moments 💞.So Beastie ji... if you don’t mind, then why wait? Tap that button and let the magic begin! 🎧🌈 Your vibes are waiting with smiles, surprises, and soft feels 🥰✨
+</p>
+	  <h2>👇🏻👇🏻</h2>
+      <button onclick="closePopup()">OK, Got it!</button>
+    </div>
+  </div>
+
+  <!-- 4) Music Icon -->
+  <svg id="musicIcon" xmlns="http://www.w3.org/2000/svg"
+       viewBox="0 0 24 24" style="fill: transparent; stroke: #000;">
+    <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+  </svg>
+
+  <!-- 5) Audio Element -->
+  <audio id="audioPlayer" muted playsinline webkit-playsinline preload="auto" style="display:none;">
+    <source src="./2.mp3" type="audio/mp3"/>
+  </audio>
+
+  <!-- 6) Script -->
+  <script>
+    const originalBg = getComputedStyle(document.body).background;
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (!new URLSearchParams(window.location.search).has('n')) return;
+
+      setTimeout(() => {
+        document.getElementById("page-loader").style.display = "none";
+        document.getElementById("overlay").style.display    = "block";
+      document.getElementById("musicPopup").style.display = "block";
+      document.getElementById("musicIcon").style.display  = "block";
+      document.body.style.background = "rgba(0,0,0,0.85)";
+      }, 2000);
+    });
+
+    function enterFullscreen() {
+      if (!document.fullscreenElement) {
+      const elem = document.documentElement;
+      if (elem.requestFullscreen) elem.requestFullscreen();
+      else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
+      else if (elem.msRequestFullscreen) elem.msRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      else if (document.msExitFullscreen) document.msExitFullscreen();
+    }
+
+     
+    }
+
+    function closePopup() {
+      document.getElementById("musicPopup").style.display  = "none";
+      document.body.style.background                       = originalBg;
+      document.getElementById("mainContent").style.display = "block";
+
+      const audio = document.getElementById("audioPlayer");
+      const icon  = document.getElementById("musicIcon");
+      audio.muted  = false;
+      audio.volume = 1.0;
+      audio.play().then(() => {
+        icon.style.animationPlayState = 'running';
+      }).catch(err => console.warn("Play failed:", err));
+
+      initMusicIcon();
+    }
+
+    function initMusicIcon() {
+      const icon   = document.getElementById("musicIcon");
+      const audio  = document.getElementById("audioPlayer");
+      const songs  = ["./2.mp3","./3.mp3","./4.mp3","./5.mp3","./1.mp3"];
+      let current   = 0, isPlaying = true, tapTimer = null, holdTimer = null, downTime = 0;
+
+      function ensurePlayOnce() {
+        if (!isPlaying) {
+          audio.muted = true;
+          audio.play().then(() => {
+            audio.muted = false;
+            isPlaying = true;
+            icon.style.animationPlayState = 'running';
+            document.documentElement.removeEventListener("pointerdown", ensurePlayOnce, true);
+          }).catch(err => console.warn("Autoplay blocked:", err));
+        }
+      }
+      document.documentElement.addEventListener("pointerdown", ensurePlayOnce, true);
+
+      audio.addEventListener("ended", () => { if (isPlaying) playNext(); });
+
+      function playNext() {
+        current = (current + 1) % songs.length;
+        audio.src = songs[current]; audio.load();
+        audio.play().then(() => { isPlaying = true; icon.style.animationPlayState = 'running'; })
+          .catch(err => console.warn("Next song failed:", err));
+      }
+      function playPrevious() {
+        current = (current - 1 + songs.length) % songs.length;
+        audio.src = songs[current]; audio.load();
+        audio.play().then(() => { isPlaying = true; icon.style.animationPlayState = 'running'; })
+          .catch(err => console.warn("Previous song failed:", err));
+      }
+
+      icon.addEventListener("pointerdown", e => {
+        e.stopPropagation(); downTime = Date.now();
+        holdTimer = setTimeout(() => {
+          if (audio.paused) audio.play().then(() => { isPlaying = true; icon.style.animationPlayState = 'running'; })
+                            .catch(err => console.warn("Resume failed:", err));
+          else { audio.pause(); isPlaying = false; icon.style.animationPlayState = 'paused'; }
+          holdTimer = null;
+        }, 1000);
+      });
+
+      icon.addEventListener("pointerup", e => {
+        e.stopPropagation();
+        if (holdTimer) {
+          clearTimeout(holdTimer); holdTimer = null;
+          if (tapTimer) {
+            clearTimeout(tapTimer); tapTimer = null;
+            playPrevious();
+          } else {
+            tapTimer = setTimeout(() => {
+              tapTimer = null;
+              if (audio.paused) audio.play().then(() => { isPlaying = true; icon.style.animationPlayState = 'running'; })
+                                 .catch(err => console.warn("Play failed:", err));
+              else playNext();
+            }, 300);
+          }
+        }
+      });
+    }
+  </script>
+<!-- 5) Main Content -->
+ <div id="mainContent">
+
+<div class="z active" style=" background: radial-gradient(ellipse at bottom, #0d1a26, #00000061);
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+   
+    align-items: center;
+    justify-content: center;">
+  <div class="ab">
+    <div class="greetings">
+      <span>H</span><span>A</span><span>P</span><span>P</span><span>Y</span>
+    </div>
+    <div class="greetings">
+      <span>B</span><span>I</span><span>R</span><span>T</span><span>H</span><span>D</span><span>A</span><span>Y</span>
+    </div>
+    <div class="greetings">
+      <span>D</span><span>I</span><span>L</span><span>I</span><span>S</span><span>H</span><span>A</span>
+    </div>
+    <div class="description">
+      Some people shine without trying... you're one of them. ✨
+    </div>
+    <div class="shayari">
+      "Tere jaisa dost na koi milta, is duniya mein... 🌍<br>Tu dil ka armaan hai, ek pyara insaan hai... 💖"
+    </div>
+
+  <div style="position: relative; display: inline-block;     margin-right: 65%;
+    margin-left: 35%;">
+  <!-- Upar wala button (dikhai dene wala) -->
+  <button
+    id="startBtn"
+    onclick="goTo('a');"
+    style="position: absolute; top: 0; left: 0; z-index: 2;"
+  >
+    Start
+  </button>
+
+  <!-- Neeche chhupa hua button (extra backup, optional) -->
+  <button
+    onclick="goTo('a');"
+    style="position: absolute; top: 0; left: 0; z-index: 1;"
+  >
+    Start
+  </button>
+</div>
+
+ 
+  </div>
+</div>
+<div class="a" style="background: #111;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+text-align: center;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;">
+	  <div class="ss">
+ <div id="headerContainer"></div>
+  <div id="paragraphContainer"></div>
+  <div id="imageContainer">
+    
+  </div>
+  <div id="buttonsContainer">
+    <button onclick="goTo('z')">Back</button>
+  <button onclick="goTo('b')">Next</button>
+  </div>
+</div>
+
+
+
+
+
+  </script>
+</div>
+
+<div class="b">
+<div id="colorful-heart-zone"></div>
+  <div id="wrapper">
+    <div class="flag__birthday">
+        <img src="./a.png" alt="" width="350" class="flag__left">
+        <img src="./a.png" alt="" width="350" class="flag__right">
+    </div>
+    <div class="content">
+        <div class="left">
+            <div class="title">
+                <h1 class="happy">
+                    <span style="--t: 4s;">H</span>
+                    <span style="--t: 4.2s;">a</span>
+                    <span style="--t: 4.4s;">p</span>
+                    <span style="--t: 4.6s;">p</span>
+                    <span style="--t: 4.8s;">y</span>
+                </h1>
+                <h1 class="birthday">
+                    <span style="--t: 5s;">B</span>
+                    <span style="--t: 5.2s;">i</span>
+                    <span style="--t: 5.4s;">r</span>
+                    <span style="--t: 5.6s;">t</span>
+                    <span style="--t: 5.8s;">h</span>
+                    <span style="--t: 6s;">d</span>
+                    <span style="--t: 6.2s;">a</span>
+                    <span style="--t: 6.4s;">y</span>
+                </h1>
+                <div class="hat">
+                    <img src="./hat.png" alt="" width="130">
+                </div>
+            </div>
+            <div class="date__of__birth">
+                <span></span>
+            </div>
+            <div class="btn">
+                <button class="no-animate" id="btn__letter" style="position: relative; z-index: 1000; cursor: pointer;">
+                    Click here cutiee
+                    <i class="fa-regular fa-envelope"></i>
+                </button>
+            </div>
+        </div>
+        <div class="right">
+            <div class="box__account">
+                <div class="image">
+                    <img src="./r5.png" alt="">
+                </div>
+                <div class="name">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Dilisha</span>
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <div class="balloon_one">
+                    <img width="100px" src="./balloon1.png" alt="">
+                </div>
+                <div class="balloon_two">
+                    <img width="100px" src="./balloon2.png" alt="">
+                </div>
+            </div>
+            <div class="cricle">
+                <div class="text__cricle">
+                    <span style="--i: 1;">h</span>
+                    <span style="--i: 2;">a</span>
+                    <span style="--i: 3;">p</span>
+                    <span style="--i: 4;">p</span>
+                    <span style="--i: 5;">y</span>
+                    <span style="--i: 6;">-</span>
+                    <span style="--i: 7;">b</span>
+                    <span style="--i: 8;">i</span>
+                    <span style="--i: 9;">r</span>
+                    <span style="--i: 10;">t</span>
+                    <span style="--i: 11;">h</span>
+                    <span style="--i: 12;">d</span>
+                    <span style="--i: 13;">a</span>
+                    <span style="--i: 14;">y</span>
+                    <span style="--i: 15;">-</span>
+                </div>
+                <i class="fa-solid fa-heart"></i>
+            </div>
+        </div>
+    </div>
+    <div class="decorate_star star1" style="--t: 15s;"></div>
+    <div class="decorate_star star2" style="--t: 15.2s;"></div>
+    <div class="decorate_star star3" style="--t: 15.4s;"></div>
+    <div class="decorate_star star4" style="--t: 15.6s;"></div>
+    <div class="decorate_star star5" style="--t: 15.8s;"></div>
+    <div class="decorate_flower--one" style="--t: 15s;">
+        <img width="20" src="./decorate_flower.png" alt="">
+    </div>
+    <div class="decorate_flower--two" style="--t: 15.3s;">
+        <img width="20" src="./decorate_flower.png" alt="">
+    </div>
+    <div class="decorate_flower--three" style="--t: 15.6s;">
+        <img width="20" src="./decorate_flower.png" alt="">
+    </div>
+    <div class="decorate_bottom">
+        <img src="./decorate.png" alt="" width="100">
+    </div>
+    <div class="smiley__icon">
+        <img src="./smiley_icon.png" alt="" width="100">
+    </div>
+
+    
+
+    <div class="box__letter">
+        <div class="letter__border">
+		 
+            <div class="letter">
+                <div class="title__letter">
+                </div>
+                <div class="content__letter">
+                    <div class="left">
+					
+                        <img id="heart__letter" src="https://media.giphy.com/media/YKUvclrGYmDKXwtphf/giphy.gif" alt=""> 
+						<button onclick="goTo('a')">Back</button>
+                        <button onclick="goTo('c')">Next</button>
+                        <img class="heart heart_1" style="--t: 0.2s" width="20" src="./heart.png" alt="">
+                        <img class="heart heart_2" style="--t: 0.4s" width="20" src="./heart.png" alt="">
+                        <img class="heart heart_3" style="--t: 0.6s" width="20" src="./heart.png" alt="">
+                        <img class="heart heart_4" style="--t: 0.8s" width="20" src="./heart.png" alt="">
+                    </div>
+                    <div class="right">
+<button class="close-btn" data-no-animate id="close__letter">×</button>
+                        <div class="text__letter">
+						
+                             <p></p>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<div id="copy">
+     
+  </div>
+ 
+</div>
+<script>
+$(document).ready(function() {
+    // Parse URL for dynamic date in Page B
+    const urlParamsB = new URLSearchParams(window.location.search);
+    const dobB = urlParamsB.get('d');
+    let datetxt = "22 May 2007"; // Fallback
+    
+    if (dobB) {
+        const [y, m, d] = dobB.split('-').map(Number);
+        const dateObj = new Date(y, m - 1, d);
+        datetxt = dateObj.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    let datatxtletter = "My bestie, You're truly special. Even if I’m not there today, my smile and prayers are with you. Thank you for being a part of my life — it means more than words. Wishing you joy, peace, and all the love you deserve. Happy Birthday, lovely. Miss me a little today. 💌💕😌";
+    let titleLetter = "To you";
+    let charArrDate = datetxt.split('');
+    let charArrDateLetter = datatxtletter.split('');
+    let charArrTitle = titleLetter.split('');
+    let currentIndex = 0;
+    let currentIndexLetter = 0;
+    let currentIndexTitle = 0;
+    let date__of__birth = document.querySelector(".date__of__birth span");
+    if(date__of__birth) date__of__birth.textContent = ""; 
+    let text__letter = document.querySelector(".text__letter p");
+    
+    // Typing animation for Date
+    setTimeout(function(){
+        let timeDatetxt = setInterval(function(){
+            if(currentIndex < charArrDate.length){
+                if(date__of__birth) date__of__birth.textContent += charArrDate[currentIndex];
+                currentIndex++;
+            }
+            else{
+                let i = document.createElement("i");
+                i.className = "fa-solid fa-star";
+                if(date__of__birth) {
+                    document.querySelector(".date__of__birth").prepend(i);
+                    document.querySelector(".date__of__birth").appendChild(i.cloneNode(true));
+                }
+                clearInterval(timeDatetxt);
+            }
+        },100)
+    },12000);
+
+    var intervalContent;
+    var intervalTitle;
+
+    // Open Letter Logic
+    $("#btn__letter").on("click", function(){
+        // Ensure modal is on top
+        $(".box__letter").css("z-index", "9999").slideDown();
+        
+        setTimeout(function(){
+            $(".letter__border").slideDown();
+        },1000);
+        
+        setTimeout(function(){
+            // Clear title before typing
+            document.querySelector(".title__letter").textContent = "";
+            currentIndexTitle = 0;
+            
+            intervalTitle = setInterval(function(){
+                if(currentIndexTitle < charArrTitle.length){
+                    document.querySelector(".title__letter").textContent += charArrTitle[currentIndexTitle];
+                    let i = document.createElement("i");
+                    i.className = "fa-solid fa-heart";
+                    document.querySelector(".title__letter").appendChild(i);
+                    currentIndexTitle++;
+                }
+                else{
+                    clearInterval(intervalTitle);
+                }
+            },100);
+        },2000);
+
+        setTimeout(function(){
+            document.querySelector("#heart__letter").classList.add("animationOp");
+            document.querySelector(".love__img").classList.add("animationOp");
+            document.querySelector("#mewmew").classList.add("animationOp");
+        },2800);
+        
+        setTimeout(function(){
+            document.querySelectorAll(".heart").forEach((item)=>{
+                item.classList.add("animation");
+            });
+        },3500);
+        
+        setTimeout(function(){
+            // Typing main content
+            intervalContent = setInterval(function(){
+                if(currentIndexLetter < charArrDateLetter.length){
+                    if(text__letter) text__letter.textContent += charArrDateLetter[currentIndexLetter];
+                    currentIndexLetter++;
+                }
+                else{
+                    clearInterval(intervalContent);
+                }
+            },60);
+        },6000);
+    });
+
+    // Close Letter Logic
+    // Fix: close-btn class and id close__letter
+    $("#close__letter, .close-btn").on("click", function(){
+        clearInterval(intervalContent);
+        if(document.querySelector(".title__letter")) document.querySelector(".title__letter").textContent = "";
+        if(text__letter) text__letter.textContent = "";
+        currentIndexLetter = 0;
+        currentIndexTitle = 0;
+        
+        const hl = document.querySelector("#heart__letter");
+        if(hl) hl.classList.remove("animationOp");
+        
+        const li = document.querySelector(".love__img");
+        if(li) li.classList.remove("animationOp");
+        
+        const mm = document.querySelector("#mewmew");
+        if(mm) mm.classList.remove("animationOp");
+        
+        document.querySelectorAll(".heart").forEach((item)=>{
+            item.classList.remove("animation");
+        });
+        
+        $(".box__letter").slideUp();
+        $(".letter__border").slideUp();
+    });
+});
+</script>
+<script>
+function getRandomColor() {
+  const colors = ["red", "pink", "blue", "green", "purple", "orange", "yellow", "aqua", "lime", "fuchsia", "gray", "black", "white", "silver","maroon", "olive", "navy", "teal", "brown", "gold", "indigo", "violet", "beige", "coral"];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+
+function dropColorfulHeart() {
+  const heart = document.createElement("div");
+  const heartColor = getRandomColor(); // Get random color
+  
+  heart.innerHTML = `
+    <svg class='colorful-line spinning' style='opacity:.5;z-index:100' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>
+      <g transform='translate(2.550170, 3.550158)'>
+        <path d='M0.371729633,8.89614246 C-0.701270367,5.54614246 0.553729633,1.38114246 4.07072963,0.249142462 C5.92072963,-0.347857538 8.20372963,0.150142462 9.50072963,1.93914246 C10.7237296,0.0841424625 13.0727296,-0.343857538 14.9207296,0.249142462 C18.4367296,1.38114246 19.6987296,5.54614246 18.6267296,8.89614246 C16.9567296,14.2061425 11.1297296,16.9721425 9.50072963,16.9721425 C7.87272963,16.9721425 2.09772963,14.2681425 0.371729633,8.89614246 Z'></path>
+        <path d='M13.23843,4.013842 C14.44543,4.137842 15.20043,5.094842 15.15543,6.435842'></path>
+      </g>
+    </svg>`;
+  
+  heart.className = "colorful-heart";
+  heart.style.left = (Math.random() * 95) + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  heart.querySelector("svg").style.stroke = heartColor; // Apply random color
+  
+  const colorfulZone = document.querySelector("#colorful-heart-zone");
+  if (colorfulZone) colorfulZone.appendChild(heart);
+}
+
+setInterval(() => {
+  dropColorfulHeart();
+  const allHearts = document.querySelectorAll("#colorful-heart-zone .colorful-heart");
+  if (allHearts.length > 100) {
+    allHearts[0].remove();
+  }
+}, 500);
+</script>
+ 
+<div class="c" style="background: linear-gradient(to bottom, #ffe1e1, #ff217de0), url(./r.jpg); 
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  height: 100vh;">
+
+  <div id="bodyblur">
+    <!-- Wallpaper -->
+    <img src="" id="wallpaper" />
+  </div>
+
+  <div id="Content">
+    <!-- 1. Update HTML with Inline OnClick -->
+    <div id="kadoIn" onclick="openGift()" style="cursor: pointer; position: relative; z-index: 1000;">
+      <!-- Gift Button -->
+      <img src="./GiftBox.png" alt="Open Gift Button" />
+    </div>
+    
+    <p id="ket">
+      <span style="font-style: italic; color: rgb(0,0,0); margin-top: 3px !important;">Open the gift, cutieeee</span>
+    </p>
+
+    <div class="kumpulanstiker" style="margin-top: 95px;">
+       <img src="https://media.tenor.com/4Ijycn6xFzUAAAAj/mochi-blue-roses.gif" id="fotostiker" />
+       <img src="https://feeldreams.github.io/bunga.gif" id="fotostiker1" />
+       <img src="https://feeldreams.github.io/pandacoklat.gif" id="fotostiker2" />
+       <img src="https://media.tenor.com/snFoLI-S9CQAAAAj/milk-and-mocha.gif" id="fotostiker3" />
+       <img src="https://feeldreams.github.io/emawh.gif" id="fotostiker4" />
+       <img src="https://feeldreams.github.io/pandacoklat.gif" id="fotostiker5" />
+    </div>
+
+    <p id="halo" class="halo"></p>
+
+    <!-- Message Card -->
+    <blockquote id="bq" data-text="💞" onclick="handleMessageClick()">
+      <p id="kalimat">Today is all about celebrating you! 💖</p>
+      
+      <!-- Restored Content -->
+      <p id="pesan1" style="display:none">Tap here for your birthday surprise! 🎉</p>
+      
+      <div id="kolombaru" style="display:none">
+          <li id="lv1">🎂</li>
+          <li id="lv2">🎁</li>
+          <li id="lv3">🥳</li>
+          <li id="lv4">💖</li>
+      </div>
+
+      <p id="pesan2" style="display:none">You shine brighter every year! ✨</p>
+      <p id="pesan3" style="display:none">Do you know what makes today extra special?</p>
+      <p id="pesan4" class="sty2" style="display:none">It’s your birthday!</p>
+      <p id="pesan5" class="sty2" style="display:none">
+          Today, I wish you a year filled with laughter, love, and unforgettable moments.
+      </p>
+      <p id="pesan6" class="sty2" style="display:none">
+          Remember, you deserve all the happiness in the world. Celebrate big and enjoy every moment!
+      </p>
+      
+      <p id="opsL">Click to continue...</p>
+    </blockquote>
+
+    <!-- Send Message Button -->
+    <div id="Tombol">
+      <a id="By"></a>
+      <button onclick="goTo('b')">Back</button>
+      <button onclick="goTo('d')">Next</button>
+    </div>
+
+    <!-- Rejected Message (unused but kept for structure) -->
+    <div id="pesanditolak">
+       <img id="stikerditolak" src="https://feeldreams.github.io/weee.gif" />
+       <p id="kataditolak">Oops!</p>
+    </div>
+
+  </div> <!-- Close #Content -->
+</div> <!-- Close .c -->
+
+<!-- Moved Script Outside .c div to be safe -->
+<script>
+    // --- GLOBAL FUNCTIONS ("My Way" Fix) ---
+    console.log("Script loaded");
+
+    // 1. Force Visibility on Load
+    function initPageC() {
+        const Content = document.getElementById('Content');
+        if(Content) {
+            Content.style.opacity = "1";
+            Content.style.marginTop = "16vh";
+            Content.style.display = "block"; 
+        }
+        const bodyblur = document.getElementById('bodyblur');
+        if(bodyblur) bodyblur.style.opacity = ".3";
+        
+        const wallpaper = document.getElementById('wallpaper');
+        if(wallpaper) wallpaper.style.transform = "scale(1)";
+    }
+    
+    // Run immediately
+    if(document.readyState !== 'loading') {
+        initPageC();
+    } else {
+        document.addEventListener('DOMContentLoaded', initPageC);
+    }
+
+    // 2. Global Open Gift Function
+    window.openGift = function() {
+        console.log("Gift Clicked (Global Handler)");
+        const kadoIn = document.getElementById('kadoIn');
+        
+        if(kadoIn) {
+            // Animation
+            kadoIn.style.transition = "all 0.8s ease";
+            kadoIn.style.transform = "scale(10)";
+            kadoIn.style.opacity = "0"; // Fade out
+            
+            setTimeout(() => { 
+                kadoIn.style.display = 'none'; 
+                startPageCSequence();
+            }, 800);
+        }
+
+        // Hide prompt
+        const ket = document.getElementById('ket');
+        if(ket) ket.style.display = 'none';
+        
+        // Background effects
+        const wallpaper = document.getElementById('wallpaper');
+        if(wallpaper) wallpaper.style.transform = "scale(1.5)";
+        
+        const bodyblur = document.getElementById('bodyblur');
+        if(bodyblur) bodyblur.style.opacity = ".7";
+    };
+
+    // 3. Global Sequence Logic
+    window.startPageCSequence = function() {
+         const fotostiker = document.getElementById('fotostiker');
+         if(fotostiker) {
+             fotostiker.style.display = "inline-flex";
+             fotostiker.style.opacity = "1";
+             fotostiker.style.transform = "scale(1)";
+         }
+
+         const halo = document.getElementById('halo');
+         if(halo) {
+             const text = "Happy Birthday, " + (window.nama || "My Dear Bestfriend") + "!";
+             halo.style.fontFamily = "var(--font-latin)"; 
+             halo.style.fontSize = "24px";
+             halo.style.color = "white";
+             halo.style.textShadow = "2px 2px 4px #000";
+             
+             // Typewriter
+             let i=0;
+             halo.innerHTML = "";
+             const typeInterval = setInterval(()=> {
+                 if(i < text.length) {
+                     halo.innerHTML += text.charAt(i);
+                     i++;
+                 } else {
+                     clearInterval(typeInterval);
+                     setTimeout(showMessageCard, 500);
+                 }
+             }, 50);
+         } else {
+             showMessageCard();
+         }
+    };
+
+    window.showMessageCard = function() {
+        const bq = document.getElementById('bq');
+        if(bq) {
+            bq.style.display = "block";
+            bq.style.position = "relative";
+            bq.style.opacity = "1";
+            bq.style.visibility = "visible";
+            bq.style.transform = "scale(1)";
+            
+            const kalimat = document.getElementById('kalimat');
+            if(kalimat) {
+                kalimat.style.display = "block";
+                kalimat.innerText = "Today is all about celebrating you! 💖";
+                kalimat.style.opacity = 1;
+            }
+            // Show initial prompt
+             const pesan1 = document.getElementById('pesan1');
+             if(pesan1) pesan1.style.display = "block";
+
+            const opsL = document.getElementById('opsL');
+            if(opsL) {
+                opsL.style.opacity = "0.8";
+                opsL.innerText = "Click to continue...";
+            }
+        } else {
+            showFinalButtons();
+        }
+    };
+
+    // --- SEQUENTIAL REVEAL LOGIC ---
+    let msgStep = 0;
+    
+    window.handleMessageClick = function() {
+        const opsL = document.getElementById('opsL');
+        
+        // Hide previous elements if needed (optional styling choice)
+        // For now we just accumulate or swap
+        
+        msgStep++;
+        
+        if(msgStep === 1) {
+            // Show List
+             const kolombaru = document.getElementById('kolombaru');
+             if(kolombaru) {
+                 kolombaru.style.display = "flex"; // or block
+                 kolombaru.style.opacity = "1";
+             }
+             document.getElementById('pesan1').style.display = 'none';
+             if(opsL) opsL.style.opacity = "0"; // Hide temporarily
+             setTimeout(() => { if(opsL) opsL.style.opacity = "0.8"; }, 1000);
+             
+        } else if (msgStep === 2) {
+            // Show Pesan 2 & 3
+            document.getElementById('kolombaru').style.display = 'none';
+            
+            const p2 = document.getElementById('pesan2');
+            if(p2) p2.style.display = "block";
+             
+             // Swap Sticker
+             const s2 = document.getElementById('fotostiker2');
+             const s_prev = document.getElementById('fotostiker');
+             if(s_prev) s_prev.style.display = 'none';
+             if(s2) { s2.style.display = "inline-flex"; s2.style.transform = "scale(1)"; }
+
+        } else if (msgStep === 3) {
+             const p3 = document.getElementById('pesan3');
+             if(p3) p3.style.display = "block";
+             document.getElementById('pesan2').style.display = 'none';
+             
+             // Swap Sticker
+             const s3 = document.getElementById('fotostiker3');
+             const s_prev = document.getElementById('fotostiker2');
+             if(s_prev) s_prev.style.display = 'none';
+             if(s3) { s3.style.display = "inline-flex"; s3.style.transform = "scale(1)"; }
+             
+        } else if (msgStep === 4) {
+             const p4 = document.getElementById('pesan4');
+             if(p4) p4.style.display = "block";
+             document.getElementById('pesan3').style.display = 'none';
+             
+             // Swap Sticker
+             const s4 = document.getElementById('fotostiker4');
+             const s_prev = document.getElementById('fotostiker3');
+             if(s_prev) s_prev.style.display = 'none';
+             if(s4) { s4.style.display = "inline-flex"; s4.style.transform = "scale(1)"; }
+
+        } else if (msgStep === 5) {
+             const p5 = document.getElementById('pesan5');
+             const p6 = document.getElementById('pesan6');
+             
+             document.getElementById('pesan4').style.display = 'none';
+             if(p5) p5.style.display = "block";
+             if(p6) p6.style.display = "block";
+             
+             // Swap Sticker
+             const s5 = document.getElementById('fotostiker5');
+             const s_prev = document.getElementById('fotostiker4');
+             if(s_prev) s_prev.style.display = 'none';
+             if(s5) { s5.style.display = "inline-flex"; s5.style.transform = "scale(1)"; }
+             
+             if(opsL) opsL.innerText = "Click to finish";
+
+        } else if (msgStep > 5) {
+            showFinalButtons();
+        }
+    }
+
+    window.showFinalButtons = function() {
+        const Tombol = document.getElementById('Tombol');
+        if(Tombol) {
+            Tombol.style.opacity = "1";
+            Tombol.style.transform = "scale(1)";
+            Tombol.style.display = "flex";
+        }
+         const wallpaper = document.getElementById('wallpaper');
+         if(wallpaper) wallpaper.style.transform = "scale(1)";
+         
+         // Hide Card
+         document.getElementById('bq').style.display = 'none';
+    };
+</script>
+
+</div>
+
+<div class="d" style=" background: #121212;
+  color: #eee;
+  
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  min-height: 100vh;
+  font-family: fangsong;
+  background: url('time.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+
+    ">
+  <!-- Heading shows years -->
+  <h1 class="hh" ">Congratulations! You are <span id="yrsText">--</span> years old</h1>
+
+  <!-- Stats breakdown -->
+  <div class="stats">
+    <div class="boxed"><h2>Years</h2><p id="yrs">--</p></div>
+    <div class="boxed"><h2>Months</h2><p id="mos">--</p></div>
+    <div class="boxed"><h2>Days</h2><p id="dys">--</p></div>
+    <div class="boxed"><h2>Weeks</h2><p id="wks">--</p></div>
+  </div>
+
+  <!-- Live time, now including Years -->
+  <h2  class="hh">Total Live Time</h2>
+  <div class="live">
+    <div class="boxed"><h2>Hours</h2><p id="hhrs">--</p></div>
+    <div class="boxed"><h2>Minutes</h2><p id="mmin">--</p></div>
+    <div class="boxed"><h2>Seconds</h2><p id="ssec">--</p></div>
+  </div>
+<div class="nv">
+  <p style="margin-bottom: 15px;">
+   
+    Aap <span id="yrsMsg">--</span> saal ki ho gayi ho, par dil ab bhi utna hi cute hai! 🌸
+  </p>
+  <i  style="color: #00ffdd;font-weight: 500;">
+  Janamdin tera aaye, zindagi muskuraye,<br>
+  Teri har ek ada pe chand bhi sharmaaye... 🌙<br>
+  Dua hai meri, har pal tu haste rehna,<br>
+  Teri khushi mein hi toh mera dil chain paaye.🎉💕
+</i>
+</div>
+
+  <script>
+    // Fixed birth date: 22 May 2007 local midnight
+    const birth = new Date(2007, 4, 22, 0, 0, 0);
+
+    function updateStats() {
+      const now = new Date();
+
+      // total months difference
+      let totalMonths = (now.getFullYear() - birth.getFullYear()) * 12
+                      + (now.getMonth() - birth.getMonth());
+      if (now.getDate() < birth.getDate()) totalMonths--;
+
+      const years  = Math.floor(totalMonths / 12);
+      const months = totalMonths % 12;
+
+      // days difference after adding years & months
+      const temp = new Date(birth);
+      temp.setFullYear(birth.getFullYear() + years);
+      temp.setMonth(birth.getMonth() + months);
+      const days = Math.floor((now - temp) / (1000*60*60*24));
+
+      const weeks = Math.floor((now - birth) / (1000*60*60*24*7));
+
+      // Update heading & stats
+      document.getElementById('yrsText').textContent = years;
+      document.getElementById('yrs').textContent     = years;
+      document.getElementById('mos').textContent     = months;
+      document.getElementById('dys').textContent     = days;
+      document.getElementById('wks').textContent     = weeks;
+	  document.getElementById('yrsMsg').textContent = years;
+
+      // Also update liveYears boxdocument.getElementById('liveYrs').textContent = years;
+    }
+
+    function updateLive() {
+      const diff = Date.now() - birth.getTime();
+      const sec  = Math.floor(diff / 1000);
+      const min  = Math.floor(sec / 60);
+      const hr   = Math.floor(min / 60);
+
+      document.getElementById('hhrs').textContent = hr;
+      document.getElementById('mmin').textContent = min % 60;
+      document.getElementById('ssec').textContent = sec % 60;
+    }
+
+    // Initial render
+    updateStats();
+    updateLive();
+    // Refresh every second
+    setInterval(() => {
+      updateStats();
+      updateLive();
+    }, 1000);
+  </script>
+<div style="text-align: center;">
+  <button onclick="goTo('c')">Back</button>
+  <button onclick="goTo('e')">Next</button>
+</div>
+</div>
+<div class="e" style=" margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+    position: relative;
+    justify-items: anchor-center;
+    overflow-x: hidden;
+    text-align: center;
+    align-content: center;">
+    <div class="laugh-emoji" id="laughEmoji">😂</div>
+<div class="laugh-emoji" id="heartEmoji">💖</div>
+  <div class="containerrr">
+    <h1 style="  font-size: 26px;
+      margin-bottom: 15px;
+      color: #4a4a4a;">💖 Memory Test 💖 </h1>
+    <div class="intro" id="introText">
+      Chalo Yarr, ek memory test khelte hain...<br>
+      Dekhte hai yaadein kitni perfect rakhti hai 😘
+    </div>
+    <div class="rules">
+      📝 <b>Rules:</b><br>
+      - Click on 2 cards to flip.<br>
+      - Match the same emoji pair ❤️=❤️<br>
+      - Match all to unlock buttons 😍
+    </div>
+    <button class="start-btntt" onclick="startGame()">Shuru Karein? 😏</button>
+
+    <div class="game-board" id="gameBoard"></div>
+
+    <div class="tt" id="endButtons">
+	<div id="romantic-heart-zone"></div>
+      <button onclick="goTo('d')">Back</button>
+  <button onclick="goTo('f')">Next</button>
+    </div>
+  </div>
+
+   <script>
+    // --- PAGE E: MEMORY GAME LOGIC (Global & Robust) ---
+    console.log("Memory Game Script Loaded");
+
+    // Global State
+    window.gameEmojis = ["🫶", "❤️", "🥳", "💞", "💐", "😍", "🥰", "🩷"];
+    window.gameCards = [...window.gameEmojis, ...window.gameEmojis];
+    
+    // Game State Variables
+    window.hasFlipped = false; 
+    window.lockBoard = false;
+    window.firstCard = null; 
+    window.secondCard = null; 
+    window.matchedPairs = 0;
+
+    // 1. App Entry Point
+    window.startGame = function() {
+        console.log("Starting Memory Game...");
+        
+        // Grab Elements dynamically to avoid nulls
+        const startBtn = document.querySelector('.start-btntt');
+        const intro = document.getElementById('introText');
+        const board = document.getElementById('gameBoard');
+        
+        if(!board) {
+            console.error("Game Board ('gameBoard') not found!");
+            return;
+        }
+
+        // Hide Intro
+        if(startBtn) startBtn.style.display = 'none';
+        if(intro) intro.style.display = 'none';
+        
+        // Show Board
+        board.style.display = 'grid'; 
+        board.style.opacity = "1";
+        board.style.visibility = "visible";
+        
+        // Setup Pattern
+        window.shuffleCards(window.gameCards);
+        board.innerHTML = ''; // Clear prev
+        
+        window.gameCards.forEach(value => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.dataset.emoji = value;
+            // Native click instead of addEventListener for simplicity
+            card.onclick = function() { window.flipCard(this); };
+            board.appendChild(card);
+        });
+        
+        console.log("Game Board Ready");
+    };
+
+    window.shuffleCards = function(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    };
+
+    window.flipCard = function(cardElement) {
+      if (window.lockBoard) return;
+      if (cardElement === window.firstCard) return;
+
+      cardElement.classList.add('flipped');
+      cardElement.textContent = cardElement.dataset.emoji;
+
+      if (!window.hasFlipped) {
+        window.hasFlipped = true;
+        window.firstCard = cardElement;
+        return;
+      }
+
+      window.secondCard = cardElement;
+      window.checkMatch();
+    };
+
+    window.checkMatch = function() {
+      const isMatch = window.firstCard.dataset.emoji === window.secondCard.dataset.emoji;
+      if (isMatch) {
+         window.disableCards();
+      } else {
+         window.showLaugh();
+         window.unflipCards();
+      }
+    };
+
+    window.disableCards = function() {
+      // Remove click handlers
+      window.firstCard.onclick = null;
+      window.secondCard.onclick = null;
+      
+      window.matchedPairs++;
+      window.showHeart(); // ❤️ Match effect
+      
+      window.resetBoard();
+      
+      // Check Win
+      if (window.matchedPairs === window.gameEmojis.length) {
+        const board = document.getElementById('gameBoard');
+        const endButtons = document.getElementById('endButtons');
+        
+        setTimeout(() => {
+          if(board) board.insertAdjacentHTML("afterend", "<div style='margin-top:15px; font-weight:bold; font-size:18px; color:#333;'>Wahh Wahh! Memory bhi dosti jaisi deep hai 💕</div>");
+          if(endButtons) endButtons.style.display = 'flex';
+        }, 600);
+      }
+    };
+
+    window.unflipCards = function() {
+      window.lockBoard = true;
+      
+      setTimeout(() => {
+        if(window.firstCard) {
+            window.firstCard.classList.remove('flipped');
+            window.firstCard.textContent = '';
+        }
+        if(window.secondCard) {
+            window.secondCard.classList.remove('flipped');
+            window.secondCard.textContent = '';
+        }
+        window.resetBoard();
+      }, 1000);
+    };
+
+    window.resetBoard = function() {
+      window.hasFlipped = false;
+      window.lockBoard = false;
+      window.firstCard = null;
+      window.secondCard = null;
+    };
+    
+    // Effects
+    window.showLaugh = function() {
+      const laughEmoji = document.getElementById('laughEmoji');
+      if(laughEmoji) {
+          laughEmoji.classList.add('active');
+          setTimeout(() => { laughEmoji.classList.remove('active'); }, 1000);
+      }
+    };
+
+    window.showHeart = function() {
+      const heartEmoji = document.getElementById('heartEmoji');
+      if(heartEmoji) {
+          heartEmoji.classList.add('active');
+          setTimeout(() => { heartEmoji.classList.remove('active'); }, 1000);
+      }
+    };
+   </script>
+  <script>
+function dropRomanticHeart() {
+  const redHeart = document.createElement("div");
+  redHeart.innerHTML = `
+    <svg class='red-line twister' style='opacity:.5;z-index:100' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>
+      <g transform='translate(2.550170, 3.550158)'>
+        <path d='M0.371729633,8.89614246 C-0.701270367,5.54614246 0.553729633,1.38114246 4.07072963,0.249142462 C5.92072963,-0.347857538 8.20372963,0.150142462 9.50072963,1.93914246 C10.7237296,0.0841424625 13.0727296,-0.343857538 14.9207296,0.249142462 C18.4367296,1.38114246 19.6987296,5.54614246 18.6267296,8.89614246 C16.9567296,14.2061425 11.1297296,16.9721425 9.50072963,16.9721425 C7.87272963,16.9721425 2.09772963,14.2681425 0.371729633,8.89614246 Z'></path>
+        <path d='M13.23843,4.013842 C14.44543,4.137842 15.20043,5.094842 15.15543,6.435842'></path>
+      </g>
+    </svg>`;
+  redHeart.className = "romantic-heart";
+  redHeart.style.left = (Math.random() * 95) + "vw";
+  redHeart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+  const romanticZone = document.querySelector("#romantic-heart-zone");
+  if (romanticZone) romanticZone.appendChild(redHeart);
+}
+
+setInterval(() => {
+  dropRomanticHeart();
+  const allHearts = document.querySelectorAll("#romantic-heart-zone .romantic-heart");
+  if (allHearts.length > 100) {
+    allHearts[0].remove();
+  }
+}, 300);
+</script>
+</div>
+
+
+<div class="f" style=" background-image: linear-gradient(rgb(206 187 187 / 0%), rgb(255 0 129 / 35%)), url(bgrt1.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+            margin: 0;
+            padding: 0;
+            
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;">
+  <div class="wr">
+        <div class="it"></div>
+        <div class="content">
+            <div class="te"><i class="fa-solid fa-heart"></i>To You!<i class="fa-solid fa-heart"></i></div>
+              <p class="tec" id="type-target"></p>
+            
+        </div>
+		 <button class="fg" onclick="goTo('e')" style="display:none;">Back</button>
+  <button class="fh" onclick="goTo('g')" style="display:none;">Next</button>
+    </div>
+
+  
+<script>
+window.startPageFAnimation = function() { console.log("Starting Page F");
+    const text = `
+🎉 Suno... Janamdin Mubarak ho! 🎉
+💖 Suno... Janamdin Mubarak ho! 💖<br>
+🌟 Koi tum jaisa na ho,
+🌸 Bahot khubsurat ho tum, bahot khubsurat tum raho...<br>
+🚀 Har kamyabi par pahucho,
+🎯 Har manzil par pahucho...
+🌈 Jahan logo ko saalon lag jaaye pahuchne mein,
+🕊️ Tum jaldi wahan pahucho...<br>
+🤔 Main achha hoon ya bura hoon, nahi jaanta...
+❤️ Dil ki ek baat batani hai...
+💌 Dil tumhare alawa kisi ko khaas nahi maanta apna...<br>
+👫 Tum saath raho, tum khaas raho...
+🥳 Ek saal aur badh gayi hai umar tumhari,
+💑 Har badhti umar mein tum mere saath raho...<br>
+🎁 Koi khaas tohfa nahi hai jo main tumhe de paunga...
+🤝 Par wada hai, har mushkil mein yeh saath nibhaunga...<br>
+🌹 Ek aur saal tumhare kadmo mein mubarak ho...
+💫 Achha suno... Janamdin Mubarak ho! 💫
+`;
+
+    const element = document.getElementById('type-target');
+    if(!element) return;
+    element.innerHTML = ''; 
+    element.style.display = 'block';
+
+    let i = 0;
+    const span = document.createElement('span');
+    const cursor = document.createElement('span');
+    cursor.className = 'heart-cursor';
+    cursor.innerText = '❤️';
+    element.appendChild(span);
+    element.appendChild(cursor);
+
+    function _type() {
+        if (i < text.length) {
+            if (text[i] === '<') {
+                // handle full tag
+                const end = text.indexOf('>', i);
+                const tag = text.slice(i, end + 1);
+                span.innerHTML += tag;
+                i = end + 1;
+            } else {
+                // Handle regular text and spaces
+                span.innerHTML += text[i++];
+            }
+            setTimeout(_type, 80);
+        } else {
+            // typing complete
+            cursor.style.display = 'none';
+            document.querySelector('.fg').style.display = 'inline-block';
+            document.querySelector('.fh').style.display = 'inline-block';
+        }
+    }
+
+    _type();
+}
+
+// Logic moved to global trigger
+</script>
+
+
+ 
+</div>
+
+<div class="g" style="background: #000;
+      overflow: hidden;
+      position: relative;
+      min-height: 100vh;">
+   <div class="jassu-container">
+    <div class="jassu-today-count">💖 Today Day - <span id="jassuDayOnly">___</span> 💖</div>
+    
+    <h2 class="jassu-main-text">
+      Wese ek baat yaad hai kya dost...? <br><br>
+      Aaj ham <span class="jassu-highlight" id="jassuTotalDays">___</span> din,<br>
+      <span class="jassu-highlight" id="jassuHours">__</span> hour 
+      <span class="jassu-highlight" id="jassuMinutes">__</span> min 
+      <span class="jassu-highlight" id="jassuSeconds">__</span> second<br>
+      se close friend rahe...<br><br>
+      Aur shaayad aage bhi... ek dusre ke liye waise hi khaas rahein 💫
+    </h2>
+
+    <div class="jassu-romantic">
+      Tumhare bina kuch adhura sa lagta hai... <br>
+      Har ek pal tumhare saath jeene ka mann karta hai... <br>
+      Shayad yahi toh hota hai... asli connection ❤️
+    </div>
+
+    <div class="jassu-radhe"> <span class="jassu-heart">❤</span>Radhe-Radhe<span class="jassu-heart">❤</span></div>
+  <div class="jassu-heart-container"></div>
+    <br><br>
+    <button onclick="goTo('f')">Back</button>
+    <button onclick="goTo('i')">Next</button>
+  </div>
+
+  <script>
+    // --- PAGE G: TIME COUNTER (Global & Robust) ---
+    window.meetupStartDate = new Date("2024-12-31T00:00:00"); // Default
+
+    function updateTimeGlobal() {
+      const now = new Date();
+      const diff = now - window.meetupStartDate;
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / (60 * 60 * 24));
+      const hours = Math.floor((totalSeconds / (60 * 60)) % 24);
+      const minutes = Math.floor((totalSeconds / 60) % 60);
+      const seconds = totalSeconds % 60;
+
+      const dEl = document.getElementById("jassuDayOnly");
+      if(dEl) dEl.textContent = days;
+      
+      const tdEl = document.getElementById("jassuTotalDays");
+      if(tdEl) tdEl.textContent = days;
+      
+      const hEl = document.getElementById("jassuHours");
+      if(hEl) hEl.textContent = hours;
+      
+      const mEl = document.getElementById("jassuMinutes");
+      if(mEl) mEl.textContent = minutes;
+      
+      const sEl = document.getElementById("jassuSeconds");
+      if(sEl) sEl.textContent = seconds;
+    }
+
+    setInterval(updateTimeGlobal, 1000);
+    updateTimeGlobal();
+
+    // floating hearts animation
+    setInterval(() => {
+        const heartContainer = document.querySelector('.jassu-heart-container');
+        if(heartContainer) {
+            const heart = document.createElement('div');
+            heart.classList.add('jassu-heart-float');
+            heart.textContent = '💖';
+            heart.style.left = Math.random() * 90 + 'vw'; 
+            heart.style.animationDuration = 3 + Math.random() * 2 + 's';
+            heartContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+    }, 400);
+  </script>
+</div>
+
+
+
+
+<div class="i">
+
+  
+ <div class="ghand">
+  <button style="z-index:1;" onclick="goTo('g')">Back</button>
+  <!-- Background -->
+  <div class="nig"></div>
+
+  <!-- Flower -->
+  <div class="flowers">
+    <div class="flower flower--1">
+      <div class="flower__leafs flower__leafs--1">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+        <div class="flower__line__leaf flower__line__leaf--5"></div>
+        <div class="flower__line__leaf flower__line__leaf--6"></div>
+      </div>
+    </div>
+
+    <div class="flower flower--2">
+      <div class="flower__leafs flower__leafs--2">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <div class="flower flower--3">
+      <div class="flower__leafs flower__leafs--3">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:1.2s">
+      <div class="flower__g-long">
+        <div class="flower__g-long__top"></div>
+        <div class="flower__g-long__bottom"></div>
+      </div>
+    </div>
+
+    <div class="growing-grass">
+      <div class="flower__grass flower__grass--1">
+        <div class="flower__grass--top"></div>
+        <div class="flower__grass--bottom"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+        <div class="flower__grass__overlay"></div>
+      </div>
+    </div>
+
+    <div class="growing-grass">
+      <div class="flower__grass flower__grass--2">
+        <div class="flower__grass--top"></div>
+        <div class="flower__grass--bottom"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+        <div class="flower__grass__overlay"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.4s">
+      <div class="flower__g-right flower__g-right--1">
+        <div class="leaf"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.8s">
+      <div class="flower__g-right flower__g-right--2">
+        <div class="leaf"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.8s">
+      <div class="flower__g-front">
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__line"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:3.2s">
+      <div class="flower__g-fr">
+        <div class="leaf"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--0">
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:2.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.4s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--1">
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.8s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--2">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.4s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--3">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--4">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--5">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--6">
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.4s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.6s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.8s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--7">
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.5s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Title -->
+  <h1 class="tle"><span id="tle"></span></h1>
+  <button style="z-index:1;" onclick="goTo('k')">Next</button>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/gh/zyoushuo/Blog/hexo/js/mouse_slide.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/zyoushuo/Blog/hexo/js/clicklove.js"></script>
+
+
+
+<!-- Import Javascript -->
+<script src="./flowers.js"></script>
+
+    
+</div>
+<div class="k" style=" width: 100vw; height: 100vh; background: linear-gradient(rgb(255 255 255 / 56%), rgb(255 4 131 / 53%)), url(./background.jpg); background-size: cover; background-position: center; background-repeat: no-repeat; overflow: hidden; ">
+  <h2 class="birth-heading">Happy<br>Birthday<br>yarr</h2>
+    <div class="conainer" onselectstart="return false;" unselectable="on" style="-moz-user-select:none;">
+
+        <div class="body_left">
+            <img id="pageKImage" src="./jaswant.gif" alt="" ondragstart='return false;'>
+        </div>
+
+        <div class="body_center lovee">
+            <div class="blockk">
+                <div class="div1"></div>
+                <div class="div2"></div>
+                <div class="div3"></div>
+                <div class="div4"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footerr">
+        <div class="borderr">
+            <div class="border-top"></div>
+            <div class="border-bottom"></div>
+        </div>
+    </div>
+
+    <div class="tit">
+		 <button style="z-index:999;" onclick="goTo('i')">Back</button>
+    <button style="z-index:999;" onclick="goTo('m')">Next</button>
+	</div>
+
+   
+			
+
+
+    <script type="text/javascript" src="jaswant.js"></script>
+ 
+</div>
+
+
+
+   <div class="m" style="background:#000;">
+   <div class="last-page">
+  <h2>🌸 Last page, but not the least 🌸</h2>
+  <p>Ye sab sirf ek hi wajah se tha — <strong>tujhe khush dekhna</strong> 😊<br> Aur mujhe bharosa hai tu thoda toh muskayi hogi 💖</p>
+  <p>
+    Ab tu hi bata...<br>
+    🎵 Kaunsa song pasand aaya?<br>
+    📝 Kaunsi line, content, ya shayari dil ko choo gayi?<br>
+    Mujhe batana zaroor, okay? 😄
+  </p>
+  <p>Isi formate ka content fir aayega — sirf tujhe <strong>hasane aur khush rakhne</strong> ke liye 🥰<br> Thoda wait karna... aur haan, ek baat:</p>
+  <p><em>❤️‍🔥 Hamesha khush rehna, muskurate rehna... aur 3 baatein yaad rakhna:</em></p>
+
+  <ul>
+    <li>Jab bahut gussa aaye — kuch mat bolna uss waqt.</li>
+    <li>Jab bahut udaas ho — koi decision mat lena.</li>
+    <li>Jab bahut khush ho — kisi se koi wada mat karna.</li>
+  </ul>
+
+  <p>Agar kabhi bhi sad feel kare, toh bas is page ko dekh lena... 💌<br>
+  <strong>Happy Birthday Dilisha Ji 🎂✨</strong><br>
+  Thank you for visiting this page 💕</p>
+
+  <button onclick="goTo('k')">Back</button>
+</div>
+   </div>
+
+<script>
+function goTo(targetClass) {
+  document.querySelectorAll('.z, .a, .b, .c, .d, .e, .f, .g, .h, .i, .k, .m').forEach(function(el) {
+    el.classList.remove('active');
+  });
+
+  document.querySelector('.' + targetClass).classList.add('active');
+
+  // Trigger specific page animations
+  if (targetClass === 'a' && window.startTypingAnimation) {
+    window.startTypingAnimation();
+  }
+  if (targetClass === 'f' && window.startPageFAnimation) {
+    window.startPageFAnimation();
+  }
+  if (targetClass === 'k' && window.startPageKAnimation) {
+    window.startPageKAnimation();
+  }
+}
+</script>
+
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    // 1. Parse URL Parameters
+    const params = new URLSearchParams(window.location.search);
+    const newName = params.get('n');
+    const newDob = params.get('d');
+    const newMeetup = params.get('m');
+    const newImg = params.get('i');
+
+    if (newName) {
+      // 2. Replace Name Text
+      document.body.innerHTML = document.body.innerHTML.replace(/Dilisha/g, newName);
+      document.title = "Happy Birthday " + newName + "!";
+
+      // Re-generate animated name in .z section
+      const nameContainer = document.querySelectorAll('.greetings')[2]; 
+      if (nameContainer) {
+        nameContainer.innerHTML = ''; 
+        for (let char of newName.toUpperCase()) {
+          const span = document.createElement('span');
+          span.innerText = char;
+          nameContainer.appendChild(span);
+        }
+      }
+      
+      const nameInCard = document.querySelector('.box__account .name span');
+      if (nameInCard) nameInCard.innerText = newName;
+    }
+
+    if (newDob) {
+      // 3. Replace DOB Logic
+      const [y, m, d] = newDob.split('-').map(Number);
+      const newBirthDate = new Date(y, m - 1, d, 0, 0, 0);
+      
+      const dobSpan = document.querySelector('.date__of__birth span');
+      if (dobSpan) {
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        dobSpan.innerText = newBirthDate.toLocaleDateString('en-US', options);
+      }
+
+      window.updateStats = function() {
+        const now = new Date();
+        const birth = newBirthDate;
+
+        let totalMonths = (now.getFullYear() - birth.getFullYear()) * 12 + (now.getMonth() - birth.getMonth());
+        if (now.getDate() < birth.getDate()) totalMonths--;
+
+        const years  = Math.floor(totalMonths / 12);
+        const months = totalMonths % 12;
+
+        const temp = new Date(birth);
+        temp.setFullYear(birth.getFullYear() + years);
+        temp.setMonth(birth.getMonth() + months);
+        const days = Math.floor((now - temp) / (1000*60*60*24));
+        const weeks = Math.floor((now - birth) / (1000*60*60*24*7));
+
+        if(document.getElementById('yrsText')) document.getElementById('yrsText').textContent = years;
+        if(document.getElementById('yrs')) document.getElementById('yrs').textContent     = years;
+        if(document.getElementById('mos')) document.getElementById('mos').textContent     = months;
+        if(document.getElementById('dys')) document.getElementById('dys').textContent     = days;
+        if(document.getElementById('wks')) document.getElementById('wks').textContent     = weeks;
+        if(document.getElementById('yrsMsg')) document.getElementById('yrsMsg').textContent = years;
+      };
+
+      window.updateLive = function() {
+        const birth = newBirthDate;
+        const diff = Date.now() - birth.getTime();
+        const sec  = Math.floor(diff / 1000);
+        const min  = Math.floor(sec / 60);
+        const hr   = Math.floor(min / 60);
+
+        if(document.getElementById('hhrs')) document.getElementById('hhrs').textContent = hr;
+        if(document.getElementById('mmin')) document.getElementById('mmin').textContent = min % 60;
+        if(document.getElementById('ssec')) document.getElementById('ssec').textContent = sec % 60;
+      };
+      
+      updateStats();
+      updateLive();
+    }
+
+    if (newMeetup) {
+      // 4. Update Meetup Date Global Variable
+      const [y, m, d] = newMeetup.split('-').map(Number);
+      window.meetupStartDate = new Date(y, m - 1, d, 0, 0, 0);
+      // Immediate update
+      if(window.updateTimeGlobal) window.updateTimeGlobal();
+    }
+
+    if (newImg) {
+      // 5. Replace Image (Targeted)
+      // NOTE: User requested to keep the GIF (pageKImage) as is.
+      // We only update the animation blocks (heart shape).
+
+      // Update the animation blocks
+      const style = document.createElement('style');
+      style.innerHTML = `
+        .lovee .blockk div {
+          background-image: url('${newImg}') !important; 
+          background-size: cover !important;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+  });
+</script>
+
+<script>
+// Global Animation Logic for Section A
+const headerMessageIn = "From my Radhe heart";
+const paragraphMessageIn = "I pray to Radhe Krishna that you soar freely, chase your dreams without fear, and live every moment with joy. Today is your day — filled with love, light, and laughter. Keep smiling, dance like no one’s watching, and stay the sunshine in everyone’s life. And remember, your Radhe-coded Jassu is always with you — with support, care, and unlimited fun. Radhe Radhe 💖 You're one of a kind 😇✨";
+
+function typeTextGlobal(text, element, speed, callback) {
+  if(!element) return;
+  element.style.visibility = 'visible';
+  element.style.display = 'block'; 
+  
+  let i = 0;
+  element.innerHTML = ''; 
+  
+  const span = document.createElement('span');
+  const cursor = document.createElement('span');
+  cursor.className = 'heart-cursor';
+  cursor.innerText = '❤️';
+  element.appendChild(span);
+  element.appendChild(cursor);
+
+  function typeChar() {
+    if (i < text.length) {
+      span.textContent += text[i++];
+      setTimeout(typeChar, speed);
+    } else {
+       cursor.style.display = 'none'; 
+       if (callback) callback();
+    }
+  }
+  typeChar();
+}
+
+// Expose globally
+window.startTypingAnimation = function() {
+  const headerContainer = document.getElementById('headerContainer');
+  const paragraphContainer = document.getElementById('paragraphContainer');
+  const imageContainer = document.getElementById('imageContainer');
+  const buttonsContainer = document.getElementById('buttonsContainer');
+  const startBtn = document.getElementById('startBtn');
+
+  // Reset state
+  if(headerContainer) { 
+      headerContainer.innerHTML = ''; 
+      headerContainer.style.visibility = 'hidden'; 
+  }
+  if(paragraphContainer) { 
+      paragraphContainer.innerHTML = ''; 
+      paragraphContainer.style.visibility = 'hidden'; 
+  }
+  if(imageContainer) imageContainer.classList.remove('visible');
+  if(buttonsContainer) buttonsContainer.classList.remove('visible');
+  if(startBtn) startBtn.style.display = 'none';
+
+  // Start sequence
+  if(headerContainer && paragraphContainer) {
+      setTimeout(() => {
+          typeTextGlobal(headerMessageIn, headerContainer, 100, () => {
+            typeTextGlobal(paragraphMessageIn, paragraphContainer, 80, () => {
+              if(imageContainer) imageContainer.classList.add('visible');
+              setTimeout(() => {
+                if(buttonsContainer) buttonsContainer.classList.add('visible');
+              }, 600);
+            });
+          });
+      }, 500);
+  }
+};
+</script>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    // 1. Parse URL Parameters
+    const params = new URLSearchParams(window.location.search);
+    const newName = params.get('n');
+    const newDob = params.get('d');
+    const newMeetup = params.get('m');
+    const newImg = params.get('i');
+
+    if (newName) {
+      // 2. Replace Name Text
+      document.body.innerHTML = document.body.innerHTML.replace(/Dilisha/g, newName);
+      document.title = "Happy Birthday " + newName + "!";
+
+      // Re-generate animated name in .z section
+      const nameContainer = document.querySelectorAll('.greetings')[2]; 
+      if (nameContainer) {
+        nameContainer.innerHTML = ''; 
+        for (let char of newName.toUpperCase()) {
+          const span = document.createElement('span');
+          span.innerText = char;
+          nameContainer.appendChild(span);
+        }
+      }
+      
+      const nameInCard = document.querySelector('.box__account .name span');
+      if (nameInCard) nameInCard.innerText = newName;
+    }
+
+    if (newDob) {
+      // 3. Replace DOB Logic
+      const [y, m, d] = newDob.split('-').map(Number);
+      const newBirthDate = new Date(y, m - 1, d, 0, 0, 0);
+      
+      const dobSpan = document.querySelector('.date__of__birth span');
+      if (dobSpan) {
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        dobSpan.innerText = newBirthDate.toLocaleDateString('en-GB', options);
+      }
+
+      window.updateStats = function() {
+        const now = new Date();
+        const birth = newBirthDate;
+
+        let totalMonths = (now.getFullYear() - birth.getFullYear()) * 12 + (now.getMonth() - birth.getMonth());
+        if (now.getDate() < birth.getDate()) totalMonths--;
+
+        const years  = Math.floor(totalMonths / 12);
+        const months = totalMonths % 12;
+
+        const temp = new Date(birth);
+        temp.setFullYear(birth.getFullYear() + years);
+        temp.setMonth(birth.getMonth() + months);
+        const days = Math.floor((now - temp) / (1000*60*60*24));
+        const weeks = Math.floor((now - birth) / (1000*60*60*24*7));
+
+        if(document.getElementById('yrsText')) document.getElementById('yrsText').textContent = years;
+        if(document.getElementById('yrs')) document.getElementById('yrs').textContent     = years;
+        if(document.getElementById('mos')) document.getElementById('mos').textContent     = months;
+        if(document.getElementById('dys')) document.getElementById('dys').textContent     = days;
+        if(document.getElementById('wks')) document.getElementById('wks').textContent     = weeks;
+        if(document.getElementById('yrsMsg')) document.getElementById('yrsMsg').textContent = years;
+      };
+
+      window.updateLive = function() {
+        const birth = newBirthDate;
+        const diff = Date.now() - birth.getTime();
+        const sec  = Math.floor(diff / 1000);
+        const min  = Math.floor(sec / 60);
+        const hr   = Math.floor(min / 60);
+
+        if(document.getElementById('hhrs')) document.getElementById('hhrs').textContent = hr;
+        if(document.getElementById('mmin')) document.getElementById('mmin').textContent = min % 60;
+        if(document.getElementById('ssec')) document.getElementById('ssec').textContent = sec % 60;
+      };
+      
+      updateStats();
+      updateLive();
+    }
+
+    if (newMeetup) {
+      // 4. Replace Meetup Date Logic
+      const [y, m, d] = newMeetup.split('-').map(Number);
+      const newStartDate = new Date(y, m - 1, d, 0, 0, 0);
+
+      window.updateTime = function() {
+        const startDate = newStartDate;
+        const now = new Date();
+        const diff = now - startDate;
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / (60 * 60 * 24));
+        const hours = Math.floor((totalSeconds / (60 * 60)) % 24);
+        const minutes = Math.floor((totalSeconds / 60) % 60);
+        const seconds = totalSeconds % 60;
+
+        if(document.getElementById("jassuDayOnly")) document.getElementById("jassuDayOnly").textContent = days;
+        if(document.getElementById("jassuTotalDays")) document.getElementById("jassuTotalDays").textContent = days;
+        if(document.getElementById("jassuHours")) document.getElementById("jassuHours").textContent = hours;
+        if(document.getElementById("jassuMinutes")) document.getElementById("jassuMinutes").textContent = minutes;
+        if(document.getElementById("jassuSeconds")) document.getElementById("jassuSeconds").textContent = seconds;
+      }
+      
+      updateTime();
+    }
+
+    if (newImg) {
+      // 5. Replace Image Text
+      const imgs = document.getElementsByTagName('img');
+      for(let img of imgs) {
+        if(img.getAttribute('src') && img.getAttribute('src').includes('r5.png')) {
+          img.src = newImg;
+        }
+      }
+
+      const style = document.createElement('style');
+      style.innerHTML = `
+        .lovee .blockk div {
+          background-image: url('${newImg}') !important; 
+          background-size: cover !important;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+  });
+</script>
+</div>
+</div>
+<script>
+    (function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        // Only show app if essential params exist
+        if (urlParams.has('n') && urlParams.has('d')) {
+             const app = document.getElementById('app-view');
+             if(app) {
+                 app.style.display = 'block';
+                 // Ensure loader is visible (it's inside app-view)
+                 const loader = document.getElementById('page-loader');
+                 if(loader) loader.style.display = 'flex';
+             }
+        } else {
+             // Show Generator
+             const gen = document.getElementById('generator-view');
+             if(gen) gen.style.display = 'flex';
+             // Hard hide app loader just in case
+             const loader = document.getElementById('page-loader');
+             if(loader) loader.style.display = 'none';
+        }
+    })();
+</script>
 </body>
 </html>
