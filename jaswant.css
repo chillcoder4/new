@@ -1,0 +1,275 @@
+.k {
+position: relative;
+overflow: hidden;
+}
+.icon-lovee {
+    width: 400px;
+}
+
+.birth-heading {
+margin: 0 100px;
+text-align: center;
+font-size: 2.5rem;
+    font-family: 'Sriracha', cursive;
+    text-shadow: 4px 4px rebeccapurple;
+    line-height: 1.1;
+    padding-top: 10px;
+max-width: 90%;
+}
+.conainer {
+    width: fit-content;
+    height: 82vh;
+    position: relative;
+}
+
+/*---------------------- body_left -------------------------*/
+.body_left {
+    width: 332px;
+    height: 295px;
+    left: 197px;
+    bottom: 74px;
+    position: absolute;
+    z-index: 98;
+}
+
+/*---------------------- body_left -------------------------*/
+
+/*---------------------- body_center -------------------------*/
+.conainer .lovee {
+    width: 520px;
+   
+    top: 30%;
+    position: absolute;
+  
+    /* background-color: gray; */
+    z-index: 99;
+}
+
+.lovee .blockk {
+    right: 0;
+    position: absolute;
+    visibility: hidden; 
+    background-color: yellow;
+}
+
+.lovee .blockk div {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    background: url("./jaswant1.png") no-repeat;
+    background-size: contain;
+    /*background-color: #c40908;*/
+    /*border: 1px solid silver;*/
+    box-sizing: border-box;
+}
+
+
+/*---------------------- body_center -------------------------*/
+
+/*---------------------- footer -------------------------*/
+@keyframes borderr {
+    0% {
+        width: 0;
+    }
+    5% {
+        width: 5%;
+    }
+    10% {
+        width: 10%;
+    }
+    15% {
+        width: 15%;
+    }
+    20% {
+        width: 20%;
+    }
+    25% {
+        width: 25%;
+    }
+    30% {
+        width: 30%;
+    }
+    35% {
+        width: 35%;
+    }
+    40% {
+        width: 40%;
+    }
+    45% {
+        width: 45%;
+    }
+    50% {
+        width: 50%;
+    }
+    55% {
+        width: 55%;
+    }
+    60% {
+        width: 60%;
+    }
+    65% {
+        width: 65%;
+    }
+    70% {
+        width: 70%;
+    }
+    75% {
+        width: 75%;
+    }
+    80% {
+        width: 80%;
+    }
+    85% {
+        width: 85%;
+    }
+    90% {
+        width: 90%;
+    }
+    95% {
+        width: 95%;
+    }
+    100% {
+        width: 100%;
+    }
+
+}
+
+.tit {
+    color: rgb(238, 255, 255);
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 11px;
+    margin-top: -87px !important;
+    text-transform: uppercase;
+    /* justify-self: flex-start; */
+}
+
+.footerr {
+    bottom: 112px;
+    /* border-bottom: 9px solid #fff; */
+    position: relative;
+    z-index: 99;
+}
+.footerr .borderr .border-top {
+    /*width: 0;*/
+    /*display: inline-block;*/
+    border-top: 3px solid #fff;
+    transform-origin: left center;
+    -webkit-animation: border 312 linear;
+    -o-animation: border 12s linear;
+    animation: border 12s linear;
+    animation-fill-mode : both;
+    /*border-bottom: none;*/
+}
+
+.footerr .borderr .border-bottom {
+    /*width: 0;*/
+    /*display: inline-block;*/
+    float: right;
+    border-top: 3px solid #000;
+    transform-origin: right center;
+    -webkit-animation: border 7s linear 12s;
+    -o-animation: border 7s linear 12s;
+    animation: border 7s linear 12s;
+    animation-fill-mode : both;
+    /*border-bottom: none;*/
+}
+
+
+.footerr .copyright {
+    width: 100%;
+    height: 30px;
+    position: absolute;
+    bottom: -30px;
+    text-align: center;
+    /*background-color: gray;*/
+
+}
+
+.copyright div {
+    width: 30%;
+    line-height: 30px;
+    display: inline-block;
+}
+
+.copyright div span {
+    color: dimgray;
+}
+
+#copy {
+    position: fixed;
+    bottom: 22px;
+    right: 4%;
+    /* transform: translateX(-50%); */
+    font-size: 1rem;
+}
+
+#copy a {
+    text-decoration: none;
+    color: #191919d7;
+}
+
+    #copy p {
+    color: #fff6f9;
+    text-align: center;
+    font-weight: 700;
+    cursor: pointer;
+    }
+
+/*---------------------- footer -------------------------*/
+@media (min-width: 250px) and (max-width: 550px) {
+    .body_left {
+        width: 272px;
+        height: 223px;
+        left: -28px;
+        bottom: 44px;
+        position: absolute;
+        z-index: 98;
+    }
+
+    .body_left img {
+        height: 200px;
+    }
+
+    .conainer .lovee {
+        width: 520px;
+        top: 40%; 
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.5); /* Centered and scaled down */
+        position: absolute;
+        margin-left: 175px; /* Slight optical adjustment */
+        z-index: 99;
+    }
+
+   .tit {
+    color: rgb(238, 255, 255);
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 11px;
+    margin-top: -72px !important;
+    text-transform: uppercase;
+}
+
+.footerr {
+    bottom: 88px;
+    /* border-bottom: 9px solid #fff; */
+    position: relative;
+    z-index: 99;
+}
+
+#copy {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: .7rem;
+}
+}
+@media (max-width: 550px) {
+.birthday-heading {
+font-size: 2rem;
+    padding-top: 20px;
+  }
+}
